@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "repository": {
+    "name": "react-native-twilio-video-webrtc",
+    "type": "react-native-app",
+    "primaryLanguage": "JavaScript",
+    "primaryStack": ["React Native", "Objective-C", "Java", "Expo Config Plugin"],
+    "runtimeVersions": ["Node.js 20.x", "Node.js 22.x", "iOS 10.0+", "Android minSdk 21"],
+    "packageManagers": ["yarn"],
+    "ownerTeam": "Nexus",
+    "domain": "Video / WebRTC Communications"
+  },
+  "application": {
+    "name": "react-native-twilio-video-webrtc",
+    "kind": "react-native-library",
+    "entryPoints": ["index.js"],
+    "importantPaths": [
+      "index.js",
+      "index.d.ts",
+      "src/TwilioVideo.ios.js",
+      "src/TwilioVideo.android.js",
+      "src/TwilioVideoLocalView.ios.js",
+      "src/TwilioVideoLocalView.android.js",
+      "src/TwilioVideoParticipantView.ios.js",
+      "src/TwilioVideoParticipantView.android.js",
+      "ios/RCTTWVideoModule.m",
+      "ios/RCTTWVideoModule.h",
+      "android/src/main/java/com/twiliorn/library/",
+      "app.plugin.js",
+      "plugin/src/index.ts",
+      "plugin/build/",
+      "react-native-twilio-video-webrtc.podspec",
+      "android/build.gradle"
+    ]
+  },
+  "commands": {
+    "restore": "yarn install",
+    "build": "yarn build",
+    "test": "yarn test",
+    "lint": "yarn lint",
+    "format": "yarn lint:fix",
+    "runLocal": "cd Example && yarn start",
+    "dockerBuild": null
+  },
+  "api": {
+    "ownsApi": false,
+    "consumesApi": true,
+    "specFiles": [],
+    "operationIds": [],
+    "generatedClients": [],
+    "sharedSpecDependencies": []
+  },
+  "dependencies": {
+    "internalPackages": [],
+    "externalServices": ["Twilio Video iOS SDK (TwilioVideo ~> 4.6)", "Twilio Video Android SDK (com.twilio:video-android:7.6.1)"],
+    "databases": [],
+    "messaging": [],
+    "storage": []
+  },
+  "ciCd": {
+    "githubActions": [".github/workflows/node.js.yml"],
+    "reusableWorkflows": [],
+    "environments": [],
+    "requiredSecretsOrVariables": []
+  },
+  "infrastructure": {
+    "docker": false,
+    "argo": false,
+    "kargo": false,
+    "doppler": false,
+    "helm": false,
+    "kubernetes": false,
+    "terraform": false,
+    "paths": []
+  },
+  "agentGuidance": {
+    "generatedCodePaths": ["plugin/build/"],
+    "doNotTouchPaths": [
+      "ios/",
+      "android/",
+      "react-native-twilio-video-webrtc.podspec",
+      "android/build.gradle",
+      "index.d.ts",
+      "plugin/build/"
+    ],
+    "highRiskAreas": [
+      "ios/ — Objective-C native module (Twilio Video iOS SDK bridge)",
+      "android/ — Java native module (Twilio Video Android SDK bridge)",
+      "index.d.ts — public TypeScript API contract"
+    ],
+    "knownUnknowns": [
+      "Which Symplast apps consume this package at what version",
+      "Whether Symplast maintains local patches beyond upstream fork",
+      "npm publish pipeline not visible",
+      "Twilio SDK version update strategy"
+    ]
+  }
+}
